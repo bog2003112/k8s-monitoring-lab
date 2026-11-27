@@ -1,0 +1,14 @@
+name: Kubernetes check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+      - run: kubectl apply -f k8s/
+      - run: kubectl rollout status deployment/demo-web --timeout=120s
+      - run: kubectl port-forward svc/demo-web 8080:80 > /tmp/port-forward.log 2>&1 &
+      - run: curl --fail --retry 15 --retry-all-errors http://127.0.0.1:8080/

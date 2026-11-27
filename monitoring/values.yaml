@@ -1,0 +1,8 @@
+prometheus:
+  prometheusSpec:
+    retention: 1d
+grafana:
+  service:
+    type: ClusterIP
+alertmanager:
+  enabled: false
